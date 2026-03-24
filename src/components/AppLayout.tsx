@@ -1,11 +1,13 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Home, Compass, Play, FileText, User, Plus, Menu, X } from 'lucide-react';
-import { currentUser } from '@/data/mockData';
-import { useState } from 'react';
+import { Home, Compass, Play, FileText, User, Plus, Menu, X, MessageCircle } from 'lucide-react';
+import { useAuth } from '@/hooks/useAuth';
+import { supabase } from '@/integrations/supabase/client';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const navItems = [
   { to: '/', icon: Home, label: 'Accueil' },
+  { to: '/messages', icon: MessageCircle, label: 'Messages' },
   { to: '/explore', icon: Compass, label: 'Explorer' },
   { to: '/videos', icon: Play, label: 'Vidéos' },
   { to: '/publications', icon: FileText, label: 'Publications' },
