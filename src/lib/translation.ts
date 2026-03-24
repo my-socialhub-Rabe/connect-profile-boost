@@ -7,11 +7,24 @@ const LANGUAGE_NAMES: Record<string, string> = {
   sv: 'Svenska', da: 'Dansk', no: 'Norsk', fi: 'Suomi', el: 'Ελληνικά',
 };
 
+const LANGUAGE_FLAGS: Record<string, string> = {
+  fr: '🇫🇷', en: '🇬🇧', es: '🇪🇸', de: '🇩🇪', pt: '🇵🇹',
+  it: '🇮🇹', ar: '🇸🇦', zh: '🇨🇳', ja: '🇯🇵', ko: '🇰🇷',
+  ru: '🇷🇺', hi: '🇮🇳', nl: '🇳🇱', pl: '🇵🇱', tr: '🇹🇷',
+  sv: '🇸🇪', da: '🇩🇰', no: '🇳🇴', fi: '🇫🇮', el: '🇬🇷',
+};
+
 export function getLanguageName(code: string): string {
   return LANGUAGE_NAMES[code] || code;
 }
 
-export const SUPPORTED_LANGUAGES = Object.entries(LANGUAGE_NAMES).map(([code, name]) => ({ code, name }));
+export function getLanguageFlag(code: string): string {
+  return LANGUAGE_FLAGS[code] || '🌐';
+}
+
+export const SUPPORTED_LANGUAGES = Object.entries(LANGUAGE_NAMES).map(([code, name]) => ({
+  code, name, flag: LANGUAGE_FLAGS[code] || '🌐',
+}));
 
 export async function translateMessage(text: string, targetLanguage: string): Promise<{
   detected_language: string;

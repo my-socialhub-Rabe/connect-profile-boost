@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import type { User, Session } from '@supabase/supabase-js';
 
@@ -23,24 +23,57 @@ export function useAuth() {
     return () => subscription.unsubscribe();
   }, []);
 
-  const signUp = async (email: string, password: string, fullName: string) => {
+  // Update online status when user logs in/out
+  useEffect(() => {
+    if (!user) return;
+
+    const updateStatus = async (status: string) => {
+      await supabase.from('profiles').update({
+        online_status: status,
+        last_seen_at: new Date().toISOString(),
+      }).eq('user_id', user.id);
+    };
+
+    updateStatus('online');
+
+    const handleVisibility = () => {
+      updateStatus(document.hidden ? 'away' : 'online');
+    };
+
+    const handleBeforeUnload = () => {
+      // Use sendBeacon for reliable offline update
+      const url = `${import.meta.env.VITE_SUPABASE_URL}/rest/v1/profiles?user_id=eq.${user.id}`;
+      const body = JSON.stringify({ online_status: 'offline', last_seen_at: new Date().toISOString() });
+      navigator.sendBeacon(url, new Blob([body], { type: 'application/json' }));
+    };
+
+    document.addEventListener('visibilitychange', handleVisibility);
+    window.addEventListener('beforeunload', handleBeforeUnload);
+
+    return () => {
+      document.removeEventListener('visibilitychange', handleVisibility);
+      window.removeEventListener('beforeunload', handleBeforeUnload);
+      updateStatus('offline');
+    };
+  }, [user]);
+
+  const signUp = useCallback(async (email: string, password: string, fullName: string) => {
     return supabase.auth.signUp({
-      email,
-      password,
-      options: {
-        data: { full_name: fullName },
-        emailRedirectTo: window.location.origin,
-      },
+      email, password,
+      options: { data: { full_name: fullName }, emailRedirectTo: window.location.origin },
     });
-  };
+  }, []);
 
-  const signIn = async (email: string, password: string) => {
+  const signIn = useCallback(async (email: string, password: string) => {
     return supabase.auth.signInWithPassword({ email, password });
-  };
+  }, []);
 
-  const signOut = async () => {
+  const signOut = useCallback(async () => {
+    if (user) {
+      await supabase.from('profiles').update({ online_status: 'offline' }).eq('user_id', user.id);
+    }
     return supabase.auth.signOut();
-  };
+  }, [user]);
 
   return { user, session, loading, signUp, signIn, signOut };
 }
