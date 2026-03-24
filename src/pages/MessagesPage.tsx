@@ -5,7 +5,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { useOnlineUsers } from '@/hooks/useProfile';
 import { getLanguageFlag } from '@/lib/translation';
 import { motion } from 'framer-motion';
-import { MessageCircle, Users, Plus, Search, Hash, X, Loader2 } from 'lucide-react';
+import { MessageCircle, Users, Plus, Search, Hash, X, Loader2, Check } from 'lucide-react';
 import UserAvatar from '@/components/UserAvatar';
 import StatusDot from '@/components/StatusDot';
 
