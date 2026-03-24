@@ -72,10 +72,10 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
 
         <div className="p-3 border-t border-border">
           <Link to="/profile" className="flex items-center gap-3 px-2 py-2 rounded-xl hover:bg-sidebar-accent transition-colors">
-            <img src={currentUser.avatar} alt={currentUser.name} className="w-9 h-9 rounded-full bg-muted" />
+            <img src={profile?.avatar_url || `https://api.dicebear.com/7.x/avataaars/svg?seed=${user?.id}`} alt="" className="w-9 h-9 rounded-full bg-muted" />
             <div className="min-w-0">
-              <p className="text-sm font-semibold text-foreground truncate">{currentUser.name}</p>
-              <p className="text-xs text-muted-foreground truncate">@{currentUser.username}</p>
+              <p className="text-sm font-semibold text-foreground truncate">{profile?.full_name || 'Profil'}</p>
+              <p className="text-xs text-muted-foreground truncate">@{profile?.username || user?.email?.split('@')[0]}</p>
             </div>
           </Link>
         </div>
