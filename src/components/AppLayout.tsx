@@ -1,11 +1,13 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Home, Compass, Play, FileText, User, Plus, Menu, X } from 'lucide-react';
-import { currentUser } from '@/data/mockData';
-import { useState } from 'react';
+import { Home, Compass, Play, FileText, User, Plus, Menu, X, MessageCircle } from 'lucide-react';
+import { useAuth } from '@/hooks/useAuth';
+import { supabase } from '@/integrations/supabase/client';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const navItems = [
   { to: '/', icon: Home, label: 'Accueil' },
+  { to: '/messages', icon: MessageCircle, label: 'Messages' },
   { to: '/explore', icon: Compass, label: 'Explorer' },
   { to: '/videos', icon: Play, label: 'Vidéos' },
   { to: '/publications', icon: FileText, label: 'Publications' },
@@ -14,7 +16,16 @@ const navItems = [
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const location = useLocation();
+  const { user } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [profile, setProfile] = useState<any>(null);
+
+  useEffect(() => {
+    if (!user) return;
+    supabase.from('profiles').select('full_name, avatar_url, username').eq('user_id', user.id).single().then(({ data }) => {
+      if (data) setProfile(data);
+    });
+  }, [user]);
 
   return (
     <div className="flex min-h-screen bg-background">
@@ -61,10 +72,10 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
 
         <div className="p-3 border-t border-border">
           <Link to="/profile" className="flex items-center gap-3 px-2 py-2 rounded-xl hover:bg-sidebar-accent transition-colors">
-            <img src={currentUser.avatar} alt={currentUser.name} className="w-9 h-9 rounded-full bg-muted" />
+            <img src={profile?.avatar_url || `https://api.dicebear.com/7.x/avataaars/svg?seed=${user?.id}`} alt="" className="w-9 h-9 rounded-full bg-muted" />
             <div className="min-w-0">
-              <p className="text-sm font-semibold text-foreground truncate">{currentUser.name}</p>
-              <p className="text-xs text-muted-foreground truncate">@{currentUser.username}</p>
+              <p className="text-sm font-semibold text-foreground truncate">{profile?.full_name || 'Profil'}</p>
+              <p className="text-xs text-muted-foreground truncate">@{profile?.username || user?.email?.split('@')[0]}</p>
             </div>
           </Link>
         </div>
