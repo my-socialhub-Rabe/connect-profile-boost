@@ -165,9 +165,9 @@ export default function AuthPage() {
                   </button>
                 </form>
 
-                <button className="w-full text-xs text-primary hover:underline mt-3 py-1">
+                <Link to="/forgot-password" className="w-full block text-center text-xs text-primary hover:underline mt-3 py-1">
                   Mot de passe oublié ?
-                </button>
+                </Link>
 
                 <div className="flex items-center gap-3 my-4">
                   <div className="flex-1 h-px bg-border" />
