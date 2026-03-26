@@ -221,7 +221,9 @@ export type Database = {
           avatar_url: string | null
           bio: string | null
           created_at: string
+          date_of_birth: string | null
           full_name: string
+          gender: string | null
           id: string
           last_seen_at: string | null
           online_status: string
@@ -235,7 +237,9 @@ export type Database = {
           avatar_url?: string | null
           bio?: string | null
           created_at?: string
+          date_of_birth?: string | null
           full_name?: string
+          gender?: string | null
           id?: string
           last_seen_at?: string | null
           online_status?: string
@@ -249,7 +253,9 @@ export type Database = {
           avatar_url?: string | null
           bio?: string | null
           created_at?: string
+          date_of_birth?: string | null
           full_name?: string
+          gender?: string | null
           id?: string
           last_seen_at?: string | null
           online_status?: string

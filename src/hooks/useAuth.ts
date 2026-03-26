@@ -57,10 +57,23 @@ export function useAuth() {
     };
   }, [user]);
 
-  const signUp = useCallback(async (email: string, password: string, fullName: string) => {
+  const signUp = useCallback(async (
+    email: string,
+    password: string,
+    fullName: string,
+    extra?: { preferred_language?: string; date_of_birth?: string; gender?: string }
+  ) => {
     return supabase.auth.signUp({
       email, password,
-      options: { data: { full_name: fullName }, emailRedirectTo: window.location.origin },
+      options: {
+        data: {
+          full_name: fullName,
+          ...(extra?.preferred_language && { preferred_language: extra.preferred_language }),
+          ...(extra?.date_of_birth && { date_of_birth: extra.date_of_birth }),
+          ...(extra?.gender && { gender: extra.gender }),
+        },
+        emailRedirectTo: window.location.origin,
+      },
     });
   }, []);
 
