@@ -52,6 +52,10 @@ function AppRoutes() {
         <Route path="/messages" element={<MessagesPage />} />
         <Route path="/messages/:id" element={<ConversationPage />} />
         <Route path="/meeting/new" element={<MeetingPage />} />
+        <Route path="/subscription" element={<SubscriptionPage />} />
+        <Route path="/payment" element={<PaymentPage />} />
+        <Route path="/boost" element={<BoostPage />} />
+        <Route path="/earnings" element={<EarningsPage />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </AppLayout>
