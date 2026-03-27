@@ -31,6 +31,20 @@ export default function AuthPage() {
   const { user, signIn, signUp } = useAuth();
   const { toast } = useToast();
 
+  const normalizePhone = (value: string) => {
+    let v = value.trim().replace(/\s+/g, '');
+    if (v.startsWith('0')) v = '+261' + v.substring(1);
+    if (!v.startsWith('+')) v = '+' + v;
+    return v;
+  };
+
+  const dobString = useMemo(() => {
+    if (dobYear && dobMonth && dobDay) {
+      return `${dobYear}-${dobMonth.padStart(2, '0')}-${dobDay.padStart(2, '0')}`;
+    }
+    return '';
+  }, [dobDay, dobMonth, dobYear]);
+
   // Redirect if already authenticated
   if (user) {
     return <Navigate to="/" replace />;
