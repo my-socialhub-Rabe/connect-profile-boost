@@ -15,6 +15,10 @@ import AuthPage from "./pages/AuthPage";
 import ForgotPasswordPage from "./pages/ForgotPasswordPage";
 import ResetPasswordPage from "./pages/ResetPasswordPage";
 import NotFound from "./pages/NotFound";
+import SubscriptionPage from "./pages/SubscriptionPage";
+import PaymentPage from "./pages/PaymentPage";
+import BoostPage from "./pages/BoostPage";
+import EarningsPage from "./pages/EarningsPage";
 
 const queryClient = new QueryClient();
 
@@ -48,6 +52,10 @@ function AppRoutes() {
         <Route path="/messages" element={<MessagesPage />} />
         <Route path="/messages/:id" element={<ConversationPage />} />
         <Route path="/meeting/new" element={<MeetingPage />} />
+        <Route path="/subscription" element={<SubscriptionPage />} />
+        <Route path="/payment" element={<PaymentPage />} />
+        <Route path="/boost" element={<BoostPage />} />
+        <Route path="/earnings" element={<EarningsPage />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </AppLayout>
