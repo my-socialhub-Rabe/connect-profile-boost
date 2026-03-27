@@ -64,19 +64,7 @@ export default function AuthPage() {
     }
   };
 
-  const normalizePhone = (value: string) => {
-    let v = value.trim().replace(/\s+/g, '');
-    if (v.startsWith('0')) v = '+261' + v.substring(1);
-    if (!v.startsWith('+')) v = '+' + v;
-    return v;
-  };
 
-  const dobString = useMemo(() => {
-    if (dobYear && dobMonth && dobDay) {
-      return `${dobYear}-${dobMonth.padStart(2, '0')}-${dobDay.padStart(2, '0')}`;
-    }
-    return '';
-  }, [dobDay, dobMonth, dobYear]);
 
   const days = Array.from({ length: 31 }, (_, i) => i + 1);
   const months = [
