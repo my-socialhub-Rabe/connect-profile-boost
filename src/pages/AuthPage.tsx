@@ -20,6 +20,7 @@ export default function AuthPage() {
   const [phone, setPhone] = useState('');
   const [otp, setOtp] = useState('');
   const [loading, setLoading] = useState(false);
+  const [oauthLoading, setOauthLoading] = useState<string | null>(null);
 
   // Signup extra fields
   const [dobDay, setDobDay] = useState('');
@@ -27,8 +28,27 @@ export default function AuthPage() {
   const [dobYear, setDobYear] = useState('');
   const [gender, setGender] = useState('');
 
-  const { signIn, signUp } = useAuth();
+  const { user, signIn, signUp } = useAuth();
   const { toast } = useToast();
+
+  // Redirect if already authenticated
+  if (user) {
+    return <Navigate to="/" replace />;
+  }
+
+  const handleOAuth = async (provider: 'google' | 'apple') => {
+    setOauthLoading(provider);
+    try {
+      const { error } = await lovable.auth.signInWithOAuth(provider, {
+        redirect_uri: window.location.origin,
+      });
+      if (error) throw error;
+    } catch (err: any) {
+      toast({ title: 'Erreur', description: err.message || `Connexion ${provider} échouée`, variant: 'destructive' });
+    } finally {
+      setOauthLoading(null);
+    }
+  };
 
   const normalizePhone = (value: string) => {
     let v = value.trim().replace(/\s+/g, '');
