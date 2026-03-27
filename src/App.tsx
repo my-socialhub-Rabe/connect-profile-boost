@@ -15,6 +15,10 @@ import AuthPage from "./pages/AuthPage";
 import ForgotPasswordPage from "./pages/ForgotPasswordPage";
 import ResetPasswordPage from "./pages/ResetPasswordPage";
 import NotFound from "./pages/NotFound";
+import SubscriptionPage from "./pages/SubscriptionPage";
+import PaymentPage from "./pages/PaymentPage";
+import BoostPage from "./pages/BoostPage";
+import EarningsPage from "./pages/EarningsPage";
 
 const queryClient = new QueryClient();
 
